@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t jdbuild .
+      - run: docker run --rm -v "$PWD":/project jdbuild make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JDRedirect
+          path: "*.wps"
